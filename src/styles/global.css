@@ -1,0 +1,270 @@
+/* ─── Fonts ─────────────────────────────────────────────────── */
+/* Space Grotesk + JetBrains Mono loaded via index.html */
+
+/* ─── Night Study (default) ──────────────────────────────────── */
+:root {
+  --cream: #F5EDD6;
+  --beige: #E8D5B0;
+  --soft-brown: #C4A882;
+  --muted-blue: #7895B2;
+  --soft-purple: #9B8EC4;
+  --dusty-rose: #C4988E;
+
+  --dark-bg: #1C1A2E;
+  --panel-bg: #252338;
+  --panel-bg-light: #2e2b45;
+  --panel-border: rgba(255,255,255,0.07);
+  --panel-border-hover: rgba(255,255,255,0.14);
+
+  --text-primary: #F5EDD6;
+  --text-secondary: #c9bfa8;
+  --text-muted: #7a7390;
+
+  --accent: #9B8EC4;
+  --accent-dim: rgba(155, 142, 196, 0.2);
+  --accent-glow: rgba(155, 142, 196, 0.35);
+
+  --green: #86b892;
+  --red: #c47a7a;
+  --amber: #c4a87a;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --shadow-panel: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-float: 0 8px 32px rgba(0,0,0,0.5);
+
+  --transition: 0.18s ease;
+  --transition-slow: 0.35s ease;
+}
+
+/* ─── Rainy Café ─────────────────────────────────────────────── */
+[data-theme="rainy-cafe"] {
+  --dark-bg: #16202A;
+  --panel-bg: #1E2D3A;
+  --panel-bg-light: #253545;
+  --accent: #6AADBB;
+  --accent-dim: rgba(106, 173, 187, 0.18);
+  --accent-glow: rgba(106, 173, 187, 0.32);
+  --text-primary: #D8EBF0;
+  --text-secondary: #92b8c4;
+  --text-muted: #4e7888;
+  --soft-purple: #6AADBB;
+}
+
+/* ─── Golden Hour ────────────────────────────────────────────── */
+[data-theme="golden-hour"] {
+  --dark-bg: #221A10;
+  --panel-bg: #2E2218;
+  --panel-bg-light: #382A1E;
+  --accent: #D4956A;
+  --accent-dim: rgba(212, 149, 106, 0.18);
+  --accent-glow: rgba(212, 149, 106, 0.32);
+  --text-primary: #F5E6C8;
+  --text-secondary: #c4a878;
+  --text-muted: #7a6448;
+  --soft-purple: #D4956A;
+}
+
+/* ─── Midnight City ──────────────────────────────────────────── */
+[data-theme="midnight-city"] {
+  --dark-bg: #0D0D14;
+  --panel-bg: #14141F;
+  --panel-bg-light: #1C1C2C;
+  --accent: #B36EE8;
+  --accent-dim: rgba(179, 110, 232, 0.18);
+  --accent-glow: rgba(179, 110, 232, 0.35);
+  --text-primary: #E8D5F5;
+  --text-secondary: #a87ac4;
+  --text-muted: #584870;
+  --soft-purple: #B36EE8;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100%;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--panel-border-hover);
+  border-radius: 99px;
+}
+
+/* ─── Shared UI Atoms ────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg-light);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.btn-accent {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-accent:hover {
+  background: var(--accent);
+  color: var(--dark-bg);
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+.btn-danger { border-color: var(--red); color: var(--red); }
+.btn-danger:hover { background: rgba(196,122,122,0.2); }
+
+.btn-icon {
+  padding: 7px;
+  border-radius: var(--radius-sm);
+}
+
+/* Panel shell */
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--panel-border);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Tag pill */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid transparent;
+}
+
+/* Input */
+input[type="text"], input[type="password"], textarea, select {
+  background: var(--panel-bg-light);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+select { cursor: pointer; }
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--panel-border-hover);
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  border: 2px solid var(--panel-bg);
+  cursor: grab;
+  transition: box-shadow var(--transition);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+/* Grain texture overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+
+/* Pulse dot */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.pulse { animation: pulse 1.5s ease-in-out infinite; }
